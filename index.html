@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Predators of the Dinosaur Ages</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Simple web component for displaying .glb 3D models -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <h1 id="site-title">Apex Predators of the Dinosaur Ages</h1>
+      <p id="site-subtitle">Loading prototype data...</p>
+
+      <!-- Filter buttons to view all periods or focus on one -->
+      <nav class="filter-bar" aria-label="Filter by dinosaur age">
+        <button class="filter-btn active" data-filter="all">All Periods</button>
+        <button class="filter-btn" data-filter="triassic">Triassic</button>
+        <button class="filter-btn" data-filter="jurassic">Jurassic</button>
+        <button class="filter-btn" data-filter="cretaceous">Cretaceous</button>
+        <button class="filter-btn" data-filter="bonus">Bonus: Aerial</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Notice shown only if JSON fails to load (e.g. opened via file://) -->
+    <div id="status-message" class="status-message" hidden></div>
+
+    <!-- Predator sections get inserted here from data/predators.json -->
+    <div id="predator-sections"></div>
+
+    <!-- Simple comparison table built from data/predators.json -->
+    <section class="comparison-section" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading">Quick Era Comparison</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Predator</th>
+              <th>Period</th>
+              <th>Role</th>
+              <th>Size</th>
+              <th>Estimated Weight</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Mid-Fidelity Prototype &bull; HTML, CSS, JS &amp; Local JSON</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

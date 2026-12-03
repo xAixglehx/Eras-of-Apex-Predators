@@ -1,0 +1,146 @@
+{
+  "siteTitle": "Apex Predators of the Dinosaur Ages",
+  "siteSubtitle": "Mid-fidelity interactive 3D prototype covering the Triassic, Jurassic, and Cretaceous periods.",
+  "predators": [
+    {
+      "id": "postosuchus",
+      "filterGroup": "triassic",
+      "era": "Triassic Period",
+      "timeSpan": "228 - 201 Million Years Ago",
+      "role": "Terrestrial Apex Predator",
+      "isBonus": false,
+      "name": "Postosuchus",
+      "scientificName": "Postosuchus kirkpatricki",
+      "modelPath": "models/Postosuchus.glb",
+      "summary": "Before giant theropod dinosaurs took over, Postosuchus ruled Late Triassic North America. This armored rauisuchian reptile walked upright on pillar-like legs and hunted early dinosaurs and large dicynodonts.",
+      "habitatDetails": {
+        "title": "Triassic Habitat & Size Context",
+        "habitat": "Seasonal floodplains, riverbanks, and semi-arid woodlands",
+        "fossilSites": "Chinle Formation & Dockum Group (Southwestern USA)",
+        "primaryPrey": "Dicynodonts (Placerias), early dinosaurs, and smaller reptiles",
+        "sizeComparison": "About 4 - 5 m long, roughly the length of a mid-size SUV"
+      },
+      "stats": {
+        "Length": "~4 - 5 meters",
+        "Weight": "~250 - 300 kg",
+        "Bite Type": "Deep skull, serrated teeth",
+        "Locomotion": "Quadrupedal / facultative bipedal"
+      },
+      "facts": [
+        "Despite looking like a theropod dinosaur, Postosuchus was actually a close relative of modern crocodiles.",
+        "Rows of bony plates called osteoderms ran along its back for protection.",
+        "Its fossils were first discovered in the Chinle Formation and Dockum Group of the southwestern United States."
+      ],
+      "cameraViews": [
+        { "label": "Default", "orbit": "35deg 75deg auto" },
+        { "label": "Side", "orbit": "90deg 80deg auto" },
+        { "label": "Front", "orbit": "0deg 75deg auto" }
+      ]
+    },
+    {
+      "id": "allosaurus",
+      "filterGroup": "jurassic",
+      "era": "Jurassic Period",
+      "timeSpan": "155 - 145 Million Years Ago",
+      "role": "Terrestrial Apex Predator",
+      "isBonus": false,
+      "name": "Allosaurus",
+      "scientificName": "Allosaurus fragilis",
+      "modelPath": "models/Allosaurus.glb",
+      "summary": "Allosaurus was the dominant large predator of the Late Jurassic Morrison Formation. Lighter and faster than later tyrannosaurs, it used sharp, curved teeth and strong clawed arms to ambush sauropods and stegosaurs.",
+      "habitatDetails": {
+        "title": "Jurassic Habitat & Size Context",
+        "habitat": "Open fern savannas and seasonal river floodplains",
+        "fossilSites": "Morrison Formation (Western USA) & Portugal",
+        "primaryPrey": "Young sauropods (Diplodocus, Camarasaurus) and Stegosaurus",
+        "sizeComparison": "About 8.5 - 9.7 m long, nearly the length of a school bus"
+      },
+      "stats": {
+        "Length": "~8.5 - 9.7 meters",
+        "Weight": "~1,500 - 2,300 kg",
+        "Bite Type": "Slashing bite, wide gape",
+        "Locomotion": "Bipedal"
+      },
+      "facts": [
+        "Allosaurus had distinctive small horns or crests just in front of its eyes.",
+        "Rather than crushing bones like T. rex, it likely struck prey with its upper jaw like a hatchet.",
+        "Dozens of individuals were found together at the Cleveland-Lloyd Dinosaur Quarry in Utah."
+      ],
+      "cameraViews": [
+        { "label": "Default", "orbit": "35deg 75deg auto" },
+        { "label": "Side", "orbit": "90deg 80deg auto" },
+        { "label": "Front", "orbit": "0deg 75deg auto" }
+      ]
+    },
+    {
+      "id": "tyrannosaurus-rex",
+      "filterGroup": "cretaceous",
+      "era": "Cretaceous Period",
+      "timeSpan": "68 - 66 Million Years Ago",
+      "role": "Terrestrial Apex Predator",
+      "isBonus": false,
+      "name": "Tyrannosaurus Rex",
+      "scientificName": "Tyrannosaurus rex",
+      "modelPath": "models/Tyrannosaurus_Rex.glb",
+      "summary": "One of the largest land carnivores ever to live, Tyrannosaurus rex dominated Late Cretaceous western North America. Its massive skull, binocular vision, and bone-crushing bite made it an unmatched terrestrial apex predator.",
+      "habitatDetails": {
+        "title": "Cretaceous Habitat & Size Context",
+        "habitat": "Subtropical coastal floodplains, forests, and river deltas",
+        "fossilSites": "Hell Creek & Lance Formations (Montana, Dakotas, Alberta)",
+        "primaryPrey": "Triceratops, Edmontosaurus, and armored Ankylosaurus",
+        "sizeComparison": "About 12 - 12.4 m long and ~3.8 m tall at the hip (over twice a human's height)"
+      },
+      "stats": {
+        "Length": "~12 - 12.4 meters",
+        "Weight": "~7,000 - 9,000 kg",
+        "Bite Type": "Bone-crushing bite force",
+        "Locomotion": "Bipedal"
+      },
+      "facts": [
+        "Its teeth were thick and banana-shaped, built to withstand tremendous pressure without snapping.",
+        "Forward-facing eyes gave T. rex strong depth perception compared to earlier theropods.",
+        "Fossil evidence shows healed bite marks on Triceratops bones matching T. rex teeth."
+      ],
+      "cameraViews": [
+        { "label": "Default", "orbit": "35deg 75deg auto" },
+        { "label": "Side", "orbit": "90deg 80deg auto" },
+        { "label": "Front", "orbit": "0deg 75deg auto" }
+      ]
+    },
+    {
+      "id": "quetzalcoatlus",
+      "filterGroup": "bonus",
+      "era": "Cretaceous Period (Bonus)",
+      "timeSpan": "68 - 66 Million Years Ago",
+      "role": "Aerial Apex Predator",
+      "isBonus": true,
+      "name": "Quetzalcoatlus",
+      "scientificName": "Quetzalcoatlus northropi",
+      "modelPath": "models/Quetzalcoatlus.glb",
+      "summary": "Sharing the Late Cretaceous skies at the same time as T. rex, Quetzalcoatlus was one of the largest flying animals in Earth's history. It soared over inland plains and stalked smaller vertebrates on the ground like a giant stork.",
+      "habitatDetails": {
+        "title": "Aerial Habitat & Wingspan Context",
+        "habitat": "Inland semi-arid plains, river channels, and shallow lakes",
+        "fossilSites": "Javelina Formation (Big Bend National Park, Texas)",
+        "primaryPrey": "Small dinosaurs, early mammals, fish, and lizards",
+        "sizeComparison": "10 - 11 m wingspan (similar to a small plane) and ~5 m tall standing on the ground"
+      },
+      "stats": {
+        "Wingspan": "~10 - 11 meters",
+        "Weight": "~200 - 250 kg",
+        "Beak Type": "Long, toothless pointed beak",
+        "Locomotion": "Soaring flight & quadrupedal walk"
+      },
+      "facts": [
+        "On the ground, Quetzalcoatlus stood nearly as tall as a modern giraffe.",
+        "It likely launched into flight using all four limbs in a powerful vaulting push.",
+        "Named after the Mesoamerican feathered serpent god Quetzalcoatl, it was discovered in Texas."
+      ],
+      "cameraViews": [
+        { "label": "Default", "orbit": "35deg 70deg auto" },
+        { "label": "Side", "orbit": "90deg 75deg auto" },
+        { "label": "Top", "orbit": "0deg 20deg auto" }
+      ]
+    }
+  ]
+}
