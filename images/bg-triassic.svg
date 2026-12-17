@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="tri-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c2f24"/>
+      <stop offset="38%" stop-color="#7c5d3c"/>
+      <stop offset="70%" stop-color="#b98a55"/>
+      <stop offset="100%" stop-color="#6b5239"/>
+    </linearGradient>
+    <radialGradient id="tri-sun" cx="0.54" cy="0.32" r="0.45">
+      <stop offset="0%" stop-color="#e8c388" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#c69154" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7c5d3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tri-river" x1="0" y1="0" x2="0.1" y2="1">
+      <stop offset="0%" stop-color="#9e7f58"/>
+      <stop offset="45%" stop-color="#665845"/>
+      <stop offset="100%" stop-color="#2c2821"/>
+    </linearGradient>
+    <linearGradient id="tri-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4e3d2b"/>
+      <stop offset="100%" stop-color="#211b14"/>
+    </linearGradient>
+    <linearGradient id="tri-mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8b684" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#d8b684" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#4e3d2b" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft-blur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="light-blur" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Sky & warm haze -->
+  <rect width="1200" height="750" fill="url(#tri-sky)"/>
+  <rect width="1200" height="750" fill="url(#tri-sun)"/>
+
+  <!-- Distant sandstone mesas -->
+  <path d="M0 365 L120 340 L185 280 L325 278 L370 335 L520 352 L670 346 L765 305 L910 302 L975 348 L1200 332 L1200 450 L0 450 Z" fill="#5b412e" opacity="0.72" filter="url(#light-blur)"/>
+  <path d="M0 405 L190 385 L310 398 L475 378 L630 395 L830 374 L1030 386 L1200 370 L1200 490 L0 490 Z" fill="#463425" opacity="0.86"/>
+
+  <!-- Soft floodplain mist -->
+  <rect x="0" y="340" width="1200" height="170" fill="url(#tri-mist)" filter="url(#soft-blur)"/>
+
+  <!-- Floodplain ground -->
+  <path d="M0 440 Q420 420 780 436 T1200 428 L1200 750 L0 750 Z" fill="url(#tri-ground)"/>
+
+  <!-- Meandering prehistoric river -->
+  <path d="M560 432 C595 452, 655 470, 560 505 C455 542, 355 572, 415 628 C465 674, 670 702, 745 750 L440 750 C360 708, 250 662, 270 606 C292 544, 445 508, 515 472 C555 450, 530 438, 512 432 Z" fill="url(#tri-river)" opacity="0.85"/>
+  <path d="M542 465 C515 490, 415 524, 365 568" stroke="#d5b37c" stroke-width="2" stroke-opacity="0.32" fill="none"/>
+  <path d="M405 606 C420 638, 515 674, 608 712" stroke="#d5b37c" stroke-width="2.5" stroke-opacity="0.24" fill="none"/>
+
+  <!-- Midground conifer & dry-woodland silhouettes -->
+  <g fill="#2b281c" opacity="0.72" filter="url(#light-blur)">
+    <path d="M125 442 L134 250 L144 442 Z"/>
+    <path d="M90 295 Q134 270 178 295 Q134 285 90 295 Z"/>
+    <path d="M80 330 Q134 300 188 330 Q134 316 80 330 Z"/>
+    <path d="M98 265 Q134 242 170 265 Q134 256 98 265 Z"/>
+    <path d="M1045 436 L1056 235 L1068 436 Z"/>
+    <path d="M998 282 Q1056 254 1112 282 Q1056 268 998 282 Z"/>
+    <path d="M986 322 Q1056 290 1126 322 Q1056 306 986 322 Z"/>
+    <path d="M1012 248 Q1056 224 1100 248 Q1056 238 1012 248 Z"/>
+  </g>
+
+  <!-- Foreground riverbank flora (cycads, ferns, horsetails) keeping center clear -->
+  <g fill="#222a1b">
+    <!-- Left cycad cluster -->
+    <ellipse cx="145" cy="595" rx="22" ry="44" fill="#32281c"/>
+    <path d="M145 572 C105 535, 55 520, 18 534 C65 546, 108 564, 145 578 Z" fill="#3a4526"/>
+    <path d="M145 572 C110 515, 78 475, 42 465 C84 494, 114 532, 145 575 Z" fill="#46522d"/>
+    <path d="M145 570 C150 512, 168 468, 205 450 C180 492, 162 532, 148 574 Z" fill="#364123"/>
+    <path d="M148 574 C194 540, 236 530, 272 544 C228 556, 188 572, 148 580 Z" fill="#2e381f"/>
+    <path d="M145 580 C95 572, 52 586, 20 618 C65 604, 106 594, 145 588 Z" fill="#263019"/>
+    <!-- Left horsetails -->
+    <g stroke="#3e4b29" stroke-width="4" stroke-linecap="round">
+      <line x1="56" y1="750" x2="64" y2="615"/>
+      <line x1="82" y1="750" x2="76" y2="635"/>
+      <line x1="108" y1="750" x2="115" y2="648"/>
+      <line x1="215" y1="750" x2="206" y2="660"/>
+    </g>
+    <!-- Right cycad & scrub -->
+    <ellipse cx="1068" cy="604" rx="24" ry="48" fill="#30251a"/>
+    <path d="M1068 575 C1022 540, 976 534, 938 550 C982 558, 1025 570, 1068 582 Z" fill="#343f22"/>
+    <path d="M1068 574 C1048 514, 1018 472, 984 454 C1024 490, 1048 532, 1068 578 Z" fill="#44502b"/>
+    <path d="M1068 572 C1094 510, 1130 474, 1172 464 C1134 498, 1098 536, 1072 578 Z" fill="#384424"/>
+    <path d="M1070 578 C1120 554, 1165 562, 1198 585 C1154 584, 1112 586, 1070 586 Z" fill="#2b351b"/>
+    <g stroke="#394526" stroke-width="4" stroke-linecap="round">
+      <line x1="1125" y1="750" x2="1116" y2="632"/>
+      <line x1="1154" y1="750" x2="1162" y2="618"/>
+      <line x1="985" y1="750" x2="994" y2="668"/>
+    </g>
+  </g>
+
+  <!-- Subtle dark vignette for 3D model contrast -->
+  <rect width="1200" height="750" fill="#18130e" opacity="0.22"/>
+</svg>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,16 +10,18 @@
   <!-- Simple web component for displaying .glb 3D models -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
+
 <body>
 
   <header class="site-header">
     <div class="container">
+      <p class="header-eyebrow">Mesozoic Natural History Archive &bull; Interactive 3D Field Guide</p>
       <h1 id="site-title">Apex Predators of the Dinosaur Ages</h1>
-      <p id="site-subtitle">Loading prototype data...</p>
+      <p id="site-subtitle">Loading expedition data...</p>
 
       <!-- Filter buttons to view all periods or focus on one -->
       <nav class="filter-bar" aria-label="Filter by dinosaur age">
-        <button class="filter-btn active" data-filter="all">All Periods</button>
+        <button class="filter-btn active" data-filter="all">All Eras</button>
         <button class="filter-btn" data-filter="triassic">Triassic</button>
         <button class="filter-btn" data-filter="jurassic">Jurassic</button>
         <button class="filter-btn" data-filter="cretaceous">Cretaceous</button>
@@ -56,10 +59,11 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Mid-Fidelity Prototype &bull; HTML, CSS, JS &amp; Local JSON</p>
+      <p>Natural History Field Prototype &bull; HTML, CSS, JS &amp; Local JSON</p>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
 </body>
+
 </html>

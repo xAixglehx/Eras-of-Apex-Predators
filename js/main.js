@@ -30,16 +30,17 @@ async function loadPredatorData() {
   }
 }
 
-// Create one section card per predator from the JSON array
+// Create one era-themed exhibit section per predator from the JSON array
 function renderPredatorSections(predators) {
   const container = document.getElementById("predator-sections");
   container.innerHTML = "";
 
   predators.forEach(function (predator) {
     const section = document.createElement("section");
-    section.className = "predator-card";
+    section.className = "predator-card era-exhibit";
     section.id = predator.id;
     section.dataset.group = predator.filterGroup;
+    section.dataset.era = predator.filterGroup;
 
     // Build stats HTML
     const statsHtml = Object.entries(predator.stats)
@@ -47,7 +48,7 @@ function renderPredatorSections(predators) {
         return `
           <div class="stat-row">
             <span class="stat-label">${label}</span>
-            <span>${value}</span>
+            <span class="stat-value">${value}</span>
           </div>
         `;
       })
@@ -62,27 +63,46 @@ function renderPredatorSections(predators) {
       .join("");
 
     section.innerHTML = `
-      <div class="card-header">
-        <div>
-          <span class="era-tag ${predator.isBonus ? "bonus" : ""}">
+      <header class="exhibit-header">
+        <div class="exhibit-title-group">
+          <p class="era-tag ${predator.isBonus ? "bonus" : ""}">
             ${predator.era} &bull; ${predator.role}
-          </span>
+          </p>
           <h2>${predator.name}</h2>
           <p class="scientific-name">${predator.scientificName}</p>
         </div>
         <p class="time-span">${predator.timeSpan}</p>
-      </div>
+      </header>
 
-      <div class="card-body">
-        <!-- Left column: 3D model viewer -->
-        <div>
+      <!-- Paired visual showcase: illustration beside interactive 3D model -->
+      <div class="specimen-stage">
+        <figure class="specimen-plate">
+          <div class="plate-frame">
+            <img
+              src="${predator.illustrationPath}"
+              alt="${predator.illustrationAlt}"
+              style="object-position: ${predator.illustrationPosition || "center center"}"
+              loading="lazy">
+          </div>
+          <figcaption class="plate-caption">${predator.plateLabel}</figcaption>
+        </figure>
+
+        <div class="model-stage">
           <div class="viewer-box">
+            <img
+              class="viewer-backdrop"
+              src="${predator.habitatImagePath}"
+              alt=""
+              aria-hidden="true"
+              loading="lazy">
+            <div class="viewer-scrim" aria-hidden="true"></div>
             <model-viewer
               src="${predator.modelPath}"
               alt="3D model of ${predator.name}"
               camera-controls
               auto-rotate
-              shadow-intensity="0.8"
+              shadow-intensity="0.9"
+              exposure="1.08"
               camera-orbit="${predator.cameraViews[0].orbit}">
             </model-viewer>
             <div class="model-fallback" hidden>
@@ -91,46 +111,64 @@ function renderPredatorSections(predators) {
             </div>
           </div>
 
-          <div class="viewer-controls">
-            <button class="control-btn toggle-rotate-btn active">Pause Rotate</button>
-            ${cameraButtonsHtml}
+          <div class="viewer-footer">
+            <div class="viewer-controls">
+              <button class="control-btn toggle-rotate-btn active">Pause Rotate</button>
+              ${cameraButtonsHtml}
+            </div>
+            <p class="viewer-hint">Drag to rotate &bull; Scroll to zoom</p>
           </div>
-          <p class="viewer-hint">Drag to rotate &bull; Scroll to zoom</p>
+        </div>
+      </div>
+
+      <!-- Field guide details below the specimen showcase -->
+      <div class="exhibit-details">
+        <div class="tab-buttons" role="tablist" aria-label="${predator.name} details">
+          <button class="tab-btn active" data-tab="overview">Overview</button>
+          <button class="tab-btn" data-tab="stats">Anatomy &amp; Stats</button>
+          <button class="tab-btn" data-tab="facts">Field Notes</button>
         </div>
 
-        <!-- Right column: Interactive tabs from JSON -->
-        <div>
-          <div class="tab-buttons">
-            <button class="tab-btn active" data-tab="overview">Overview</button>
-            <button class="tab-btn" data-tab="stats">Stats</button>
-            <button class="tab-btn" data-tab="facts">Facts</button>
-          </div>
-
-          <div class="tab-panel active" data-panel="overview">
+        <div class="tab-panel active" data-panel="overview">
+          <div class="overview-layout">
             <p class="summary-text">${predator.summary}</p>
-            <div class="placeholder-box">
+            <div class="habitat-context">
               <h3 class="context-title">${predator.habitatDetails.title}</h3>
-              <ul class="context-list">
-                <li><strong>Habitat:</strong> ${predator.habitatDetails.habitat}</li>
-                <li><strong>Fossil Sites:</strong> ${predator.habitatDetails.fossilSites}</li>
-                <li><strong>Primary Prey:</strong> ${predator.habitatDetails.primaryPrey}</li>
-                <li><strong>Size Context:</strong> ${predator.habitatDetails.sizeComparison}</li>
-              </ul>
+              <dl class="context-list">
+                <div class="context-item">
+                  <dt>Habitat</dt>
+                  <dd>${predator.habitatDetails.habitat}</dd>
+                </div>
+                <div class="context-item">
+                  <dt>Fossil Sites</dt>
+                  <dd>${predator.habitatDetails.fossilSites}</dd>
+                </div>
+                <div class="context-item">
+                  <dt>Primary Prey</dt>
+                  <dd>${predator.habitatDetails.primaryPrey}</dd>
+                </div>
+                <div class="context-item">
+                  <dt>Size Context</dt>
+                  <dd>${predator.habitatDetails.sizeComparison}</dd>
+                </div>
+              </dl>
             </div>
           </div>
+        </div>
 
-          <div class="tab-panel" data-panel="stats">
-            <div class="stats-list">
-              ${statsHtml}
-            </div>
+        <div class="tab-panel" data-panel="stats">
+          <div class="stats-list">
+            ${statsHtml}
           </div>
+        </div>
 
-          <div class="tab-panel" data-panel="facts">
-            <div class="fact-box">
-              <p class="fact-counter">Fact 1 of ${predator.facts.length}</p>
-              <p class="fact-text">${predator.facts[0]}</p>
+        <div class="tab-panel" data-panel="facts">
+          <div class="fact-callout">
+            <div class="fact-meta">
+              <span class="fact-counter">Field Note 1 of ${predator.facts.length}</span>
+              <button class="control-btn next-fact-btn">Next Fact</button>
             </div>
-            <button class="control-btn next-fact-btn">Next Fact</button>
+            <p class="fact-text">${predator.facts[0]}</p>
           </div>
         </div>
       </div>
@@ -141,7 +179,7 @@ function renderPredatorSections(predators) {
   });
 }
 
-// Wire up 3D controls, tabs, and fact cycling for one card
+// Wire up 3D controls, tabs, and fact cycling for one exhibit section
 function setupCardInteractions(section, predator) {
   const viewer = section.querySelector("model-viewer");
   const fallback = section.querySelector(".model-fallback");
@@ -177,7 +215,7 @@ function setupCardInteractions(section, predator) {
     });
   });
 
-  // Switch between Overview, Stats, and Facts tabs
+  // Switch between Overview, Stats, and Field Notes tabs
   const tabBtns = section.querySelectorAll(".tab-btn");
   const tabPanels = section.querySelectorAll(".tab-panel");
 
@@ -205,7 +243,7 @@ function setupCardInteractions(section, predator) {
 
   nextFactBtn.addEventListener("click", function () {
     factIndex = (factIndex + 1) % predator.facts.length;
-    factCounter.textContent = `Fact ${factIndex + 1} of ${predator.facts.length}`;
+    factCounter.textContent = `Field Note ${factIndex + 1} of ${predator.facts.length}`;
     factText.textContent = predator.facts[factIndex];
   });
 }
@@ -219,7 +257,7 @@ function renderComparisonTable(predators) {
       const weightValue = predator.stats.Weight || "-";
 
       return `
-        <tr>
+        <tr data-era="${predator.filterGroup}">
           <td><strong>${predator.name}</strong></td>
           <td>${predator.era}</td>
           <td>${predator.role}</td>
@@ -231,7 +269,7 @@ function renderComparisonTable(predators) {
     .join("");
 }
 
-// Filter which predator sections are visible
+// Filter which predator exhibit sections are visible
 function setupFilterButtons() {
   const buttons = document.querySelectorAll(".filter-btn");
 

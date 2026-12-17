@@ -1,32 +1,28 @@
 # Design Guide — Apex Predators of the Dinosaur Ages
 
-Brief reference for the mid-fidelity prototype's visual system (`css/styles.css`).
+Reference for the natural-history jungle field-guide visual system (`css/styles.css`).
 
-## Colour Palette
-- **Backgrounds & Surfaces:** Page `#f1f4f2`, Cards `#ffffff`, Viewer `#e8eeeb`, Soft tint `#f6f9f8`
-- **Borders:** Card `#d5ddd8`, Controls `#c3cfc9`
-- **Text:** Primary `#16241f` / `#1e293b`, Secondary `#4b5c55` / `#5a6c64`
-- **Primary Accent (Sage Green):** `#2f5d50` (active filters, active controls, summary & stat accents), Hover/Tag tint `#eef4f2` / `#dfece6`
-- **Secondary Accent (Burnt Orange):** `#d96b27` (top header bar, hover borders, active tab underline, bonus filter/tag, fact box, habitat box, table header rule), Soft tint `#fff5ed` / `#fff9f5`
-- **Active Tab Fill:** Dark slate `#1e293b` with `#d96b27` bottom border
+## Overall Direction & Jungle Palette
+- **Base Surfaces:** Deep forest charcoal (`#0f1812` / `#131f17`) with subtle canopy moss (`#1a2c20`) and warm expedition amber (`#d29042`) accents.
+- **Typography Colours:** Sandstone primary (`#f0e8d6`), warm parchment body (`#dfd6c1`), muted limestone (`#b5ac97`), dim caption (`#8f8876`).
+- **Structure:** Broad era-themed exhibit bands (`.era-exhibit`) separated by generous vertical spacing and hairline dividers instead of nested boxes-within-boxes.
+
+## Era-Specific Themes (`data-era`)
+- **Triassic (`triassic` — Postosuchus):** Warm umber-earth surface (`#221913`), terracotta-amber accent (`#cf8244`), sandstone border, `images/bg-triassic.svg`.
+- **Jurassic (`jurassic` — Allosaurus):** Lush fern-moss surface (`#172419`), fern-olive accent (`#7da858`), mossy border, `images/bg-jurassic.jpg`.
+- **Cretaceous (`cretaceous` — Tyrannosaurus Rex):** Deep subtropical emerald-charcoal (`#12211b`), jungle emerald accent (`#499c74`), `images/bg-cretaceous.jpg`.
+- **Bonus Aerial (`bonus` — Quetzalcoatlus):** Canyon dusk slate-olive (`#1b2120`), canyon terracotta accent (`#cd7e4b`), `images/bg-cretaceous-aerial.jpg`.
 
 ## Typography
-- **Font Family:** `Arial, Helvetica, sans-serif` (`line-height: 1.5`)
-- **Scale & Weights:**
-  - Site Title (`h1`): `1.75rem`, bold (`700`)
-  - Predator Title (`h2`): `1.45rem`
-  - Section Heading (`h2`): `1.25rem`
-  - Body & Table Text: `0.9rem`–`1rem`
-  - Buttons & Context Lists: `0.875rem`, semi-bold (`600`) on buttons
-  - Badges & Tags (`.era-tag`, `.fact-counter`, `.context-title`): `0.76rem`–`0.82rem`, bold uppercase
-  - Scientific Names: `0.9rem`, italic
+- **Display & Headings:** `"Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif`
+  - Site Title (`h1`): `clamp(1.95rem, 3.2vw, 2.55rem)`
+  - Dinosaur Title (`h2`): `clamp(1.65rem, 2.5vw, 2.15rem)`
+  - Comparison Heading (`h2`): `1.55rem`
+- **Body & Controls:** `"Trebuchet MS", "Segoe UI", Tahoma, sans-serif` (`17px` base, `line-height: 1.65`)
 
-## Layout
-- **Page Container:** Centered `max-width: 1080px`, `20px` horizontal padding.
-- **Header:** Full-width white bar with `4px` orange top border, title/subtitle, and wrap-friendly pill filter bar (`gap: 10px`).
-- **Predator Cards:** Stacked white cards (`padding: 24px`, `border-radius: 8px`) with:
-  - **Card Header:** Flex row separating era tag/title (left) and time span badge (right).
-  - **Card Body:** 2-column CSS Grid (`1.15fr 1fr`, `gap: 24px`) — 3D `<model-viewer>` (`360px` height) + controls on the left; tabbed info panel (`Overview`, `Stats`, `Facts`) on the right.
-- **Text Boxes:** Left-accented (`4px`) rounded boxes (`6px` radius) for Summary, Habitat/Size Context, Stat rows, and Facts.
-- **Comparison Table:** Full-width responsive `.table-wrapper` card below the predator sections.
-- **Responsive (`<= 780px`):** `.card-body` collapses to 1 column; `.viewer-box` height reduces to `300px`.
+## Specimen Stage & Layout
+- **Container:** `max-width: 1180px`, `24px` horizontal padding.
+- **Paired Visual Stage (`.specimen-stage`):** 2-column grid (`1fr 1.18fr`, `gap: 24px`) aligning the dinosaur field-guide illustration (`.plate-frame`, `390px` height) beside the interactive 3D `<model-viewer>` stage (`.viewer-box`, `390px` height).
+- **3D Model Backdrop:** Subdued habitat scene (`.viewer-backdrop` with subtle blur and lowered brightness) plus a radial/linear `.viewer-scrim` so the transparent-canvas 3D model remains clear and prominent.
+- **Details & Tabs (`.exhibit-details`):** Underline tabs (`Overview`, `Anatomy & Stats`, `Field Notes`) leading into hairline-divided editorial prose, definition lists, and 2-column stat rows.
+- **Responsive (`<= 900px` / `<= 600px`):** `.specimen-stage` and `.overview-layout` collapse to 1 column (`320px` / `270px` specimen frames).

@@ -1,6 +1,6 @@
 {
   "siteTitle": "Apex Predators of the Dinosaur Ages",
-  "siteSubtitle": "Mid-fidelity interactive 3D prototype covering the Triassic, Jurassic, and Cretaceous periods.",
+  "siteSubtitle": "An interactive natural-history field guide exploring apex predators across the Triassic, Jurassic, and Cretaceous worlds.",
   "predators": [
     {
       "id": "postosuchus",
@@ -12,6 +12,10 @@
       "name": "Postosuchus",
       "scientificName": "Postosuchus kirkpatricki",
       "modelPath": "models/Postosuchus.glb",
+      "illustrationPath": "images/postosuchus-illustration.jpg",
+      "illustrationAlt": "Realistic visual representation of Postosuchus by a prehistoric riverbank",
+      "plateLabel": "Field Plate I · Late Triassic Floodplain",
+      "habitatImagePath": "images/bg-triassic.svg",
       "summary": "Before giant theropod dinosaurs took over, Postosuchus ruled Late Triassic North America. This armored rauisuchian reptile walked upright on pillar-like legs and hunted early dinosaurs and large dicynodonts.",
       "habitatDetails": {
         "title": "Triassic Habitat & Size Context",
@@ -47,6 +51,11 @@
       "name": "Allosaurus",
       "scientificName": "Allosaurus fragilis",
       "modelPath": "models/Allosaurus.glb",
+      "illustrationPath": "images/allosaurus-illustration.jpg",
+      "illustrationPosition": "left center",
+      "illustrationAlt": "Field-guide illustration of Allosaurus striding through a Jurassic fern forest",
+      "plateLabel": "Field Plate II · Late Jurassic Fern Savanna",
+      "habitatImagePath": "images/bg-jurassic.jpg",
       "summary": "Allosaurus was the dominant large predator of the Late Jurassic Morrison Formation. Lighter and faster than later tyrannosaurs, it used sharp, curved teeth and strong clawed arms to ambush sauropods and stegosaurs.",
       "habitatDetails": {
         "title": "Jurassic Habitat & Size Context",
@@ -82,6 +91,10 @@
       "name": "Tyrannosaurus Rex",
       "scientificName": "Tyrannosaurus rex",
       "modelPath": "models/Tyrannosaurus_Rex.glb",
+      "illustrationPath": "images/tyrannosaurus-illustration.jpg",
+      "illustrationAlt": "Field-guide illustration of Tyrannosaurus rex in a Cretaceous subtropical jungle",
+      "plateLabel": "Field Plate III · Late Cretaceous Jungle Delta",
+      "habitatImagePath": "images/bg-cretaceous.jpg",
       "summary": "One of the largest land carnivores ever to live, Tyrannosaurus rex dominated Late Cretaceous western North America. Its massive skull, binocular vision, and bone-crushing bite made it an unmatched terrestrial apex predator.",
       "habitatDetails": {
         "title": "Cretaceous Habitat & Size Context",
@@ -117,6 +130,11 @@
       "name": "Quetzalcoatlus",
       "scientificName": "Quetzalcoatlus northropi",
       "modelPath": "models/Quetzalcoatlus.glb",
+      "illustrationPath": "images/quetzalcoatlus-illustration.jpg",
+      "illustrationPosition": "right center",
+      "illustrationAlt": "Realistic visual representation of Quetzalcoatlus soaring above a misty forest canyon",
+      "plateLabel": "Field Plate IV · Cretaceous Canyon Horizon",
+      "habitatImagePath": "images/bg-cretaceous-aerial.jpg",
       "summary": "Sharing the Late Cretaceous skies at the same time as T. rex, Quetzalcoatlus was one of the largest flying animals in Earth's history. It soared over inland plains and stalked smaller vertebrates on the ground like a giant stork.",
       "habitatDetails": {
         "title": "Aerial Habitat & Wingspan Context",
