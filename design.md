@@ -18,7 +18,7 @@ Reference for the natural-history jungle field-guide visual system (`css/styles.
   - Site Title (`h1`): `clamp(1.95rem, 3.2vw, 2.55rem)`
   - Dinosaur Title (`h2`): `clamp(1.65rem, 2.5vw, 2.15rem)`
   - Comparison Heading (`h2`): `1.55rem`
-- **Body & Controls:** `"Trebuchet MS", "Segoe UI", Tahoma, sans-serif` (`17px` base, `line-height: 1.65`)
+- **Body & Controls:** `"Trebuchet MS", "Segoe UI", Tahoma, sans-serif` (`17px` root / `18px` body base, `line-height: 1.65`)
 
 ## Specimen Stage & Layout
 - **Container:** `max-width: 1180px`, `24px` horizontal padding.
